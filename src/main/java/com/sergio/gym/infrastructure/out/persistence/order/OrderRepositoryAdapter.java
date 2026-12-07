@@ -26,4 +26,11 @@ public class OrderRepositoryAdapter implements OrderRepository {
 
 
     }
+
+    @Override
+    public Optional<Order> findByIdForUpdate(UUID id) {
+        Optional<Order> order = springOrderRepository.findByIdForUpdate(id)
+                .map(OrderMapper::toDomain);
+        return order;
+    }
 }
